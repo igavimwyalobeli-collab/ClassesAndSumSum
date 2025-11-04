@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+
+
+public class Laptop
+{
+    private double price;
+    private int discount;
+    private string brand {  get; set; }
+    
+    public Laptop(double price, int discount, string brand)
+    {
+        this.price = price;
+        this.discount = discount;
+        this.brand = brand;
+    }
+
+    public void ApplyDiscount()
+    {
+        price = price - (price * (discount / 100.0));
+    }
+
+    public void PrintDetails()
+    {
+        Console.WriteLine($"Brand: {brand}, discounted price: {price}");
+    }
+
+
+}
+
+
+
+
+public class Box<T>
+{
+    private T item { get; set; }
+
+    public Box(T item)
+    {
+        this.item = item;
+    }
+
+    public void ShowItem()
+    {
+        Console.WriteLine($"The item is:{item}");
+    }
+}
+
+
+public class Pair<T1, T2>
+{
+    public T1 Item1 { get; set; }
+    public T2 Item2 { get; set; }
+
+    public Pair(T1 item1, T2 item2)
+    {
+        this.Item2 = item2;
+        this.Item1 = item1;
+    }
+
+    public void ShowScore()
+    {
+        Console.WriteLine($"Student {Item1}: {Item2}/100");
+    }
+}
+
+
+
+
+public class Storage<T>
+{
+    private List<T> items = new List<T>();
+
+    public void AddItems(T item)
+    {
+        items.Add(item);
+    }
+
+    public void RemoveItems(T item)
+    {
+        items.Remove(item);
+    }
+
+    public void DisplayItems()
+    {
+        Console.WriteLine("items:");
+        foreach (var i in items)
+        {
+            Console.WriteLine(i);
+        }
+    }
+
+}
+
+
+public abstract class Animechan()
+{
+    public abstract string Name();
+}
+
+public class Kawaii  :Animechan
+{
+  public override string Name() => "Nezukochahnnn";
+   
+}
+
+public class Sugoi : Animechan
+{
+    public override string Name() => "Robinchannn";
+}
+
+
+
+class Program
+{
+
+    static void Main(string[] args) {
+
+
+
+        Laptop lapt = new Laptop(4300, 40, "Lenovo");
+        lapt.ApplyDiscount();
+        lapt.PrintDetails();
+
+        Console.WriteLine();
+
+        Box<int> box1 = new Box<int>(5);
+        box1.ShowItem();
+
+        Box<string> box2 = new Box<string>("salamNiichhan<3");
+        box2.ShowItem();
+
+        Console.WriteLine();
+
+        Pair<string, int> student = new Pair<string, int>("Niisan", 100);
+        student.ShowScore();
+
+
+        Console.WriteLine();
+
+        Storage<string> storage = new Storage<string>();
+        storage.AddItems("Knife");
+        storage.AddItems("Wand");
+        storage.DisplayItems();
+
+        storage.RemoveItems("Wand");
+        storage.DisplayItems();
+
+        Console.WriteLine();
+
+        Animechan w1 = new Kawaii();
+        Animechan w2 = new Sugoi();
+        Console.WriteLine("Salaaaaaam " + w1.Name() + ", " + w2.Name() + " !!!!!");
+
+        Console.WriteLine();
+
+        int sum = 0;
+        for (int i = 0; i < 11; i++) {
+            sum += i;
+        }
+        Console.WriteLine(sum);
+
+        Console.Write("Enter number: ");
+        int num = int.Parse(Console.ReadLine());
+
+        for (int i = 0; i < 10; i++)
+        {
+            Console.WriteLine($"{num} x {i} = {i*num}");
+        }   
+
+        Console.WriteLine();
+
+        int num2 = 11;
+        while(num2 > 0)
+        {
+            Console.WriteLine($"{--num2}");
+        }
+        if (num2 == 0)
+        {
+            Console.WriteLine("Blast off !!!");
+        }
+    
+    }
+
+}

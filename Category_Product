@@ -1,0 +1,34 @@
+namespace Domain.Models
+{
+    public class Category
+    {
+        public int Id { get; set; }               // Primary Key
+        public string Name { get; set; } = null!;
+
+        // Optional
+        public string? Description { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public ICollection<Product>? Products { get; set; }
+    }
+}
+
+
+////////////////
+
+namespace Domain.Models
+{
+    public class Product
+    {
+        public int Id { get; set; }              // Primary Key
+        public string Name { get; set; } = null!;
+        public decimal Price { get; set; }
+        public int CategoryId { get; set; }      // Foreign Key
+
+        // Optional
+        public string? Description { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public Category? Category { get; set; }  // Navigation property
+    }
+}
